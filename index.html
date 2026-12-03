@@ -141,13 +141,14 @@
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *:before, *:after { transition: none !important; } }
 
     /* ===== Interactive layer ===== */
-    .progress { position: fixed; top: 0; left: 0; height: 3px; width: 0; z-index: 50; background: linear-gradient(90deg, var(--blue), var(--cyan)); }
+    .progress { position: fixed; top: calc(var(--hb, 70px) - 3px); left: 0; height: 3px; width: 0; z-index: 50; background: linear-gradient(90deg, var(--blue), var(--cyan)); }
     #net { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .7; pointer-events: none; }
     .hero .container { position: relative; z-index: 1; }
     .hero h1 span { background: linear-gradient(90deg, var(--cyan), var(--blue), var(--cyan)); background-size: 200% auto; -webkit-background-clip: text; background-clip: text; color: transparent; animation: shine 6s linear infinite; }
     @keyframes shine { to { background-position: 200% center; } }
     .typed { display: inline-block; min-height: 1.6em; color: var(--cyan); font-weight: 700; font-size: 1.02rem; margin: 0 0 14px; }
-    .typed:after { content: "|"; margin-left: 2px; animation: blink 1s steps(1) infinite; }
+    .typed:after { content: ""; display: inline-block; width: 5px; height: 5px; margin-left: 14px; vertical-align: middle; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 5px 1px rgba(101,214,209,.85); animation: wave 2.2s linear infinite; }
+    @keyframes wave { 0.0%{transform:translate(0.0px,0.0px);opacity:0.0} 2.5%{transform:translate(1.8px,2.3px);opacity:0.21} 5.0%{transform:translate(3.5px,4.24px);opacity:0.42} 7.5%{transform:translate(5.2px,5.54px);opacity:0.62} 10.0%{transform:translate(7.0px,6.0px);opacity:0.83} 12.5%{transform:translate(8.8px,5.54px);opacity:1} 15.0%{transform:translate(10.5px,4.24px);opacity:1} 17.5%{transform:translate(12.2px,2.3px);opacity:1} 20.0%{transform:translate(14.0px,0.0px);opacity:1} 22.5%{transform:translate(15.8px,-2.3px);opacity:1} 25.0%{transform:translate(17.5px,-4.24px);opacity:1} 27.5%{transform:translate(19.2px,-5.54px);opacity:1} 30.0%{transform:translate(21.0px,-6.0px);opacity:1} 32.5%{transform:translate(22.8px,-5.54px);opacity:1} 35.0%{transform:translate(24.5px,-4.24px);opacity:1} 37.5%{transform:translate(26.2px,-2.3px);opacity:1} 40.0%{transform:translate(28.0px,-0.0px);opacity:1} 42.5%{transform:translate(29.8px,2.3px);opacity:1} 45.0%{transform:translate(31.5px,4.24px);opacity:1} 47.5%{transform:translate(33.2px,5.54px);opacity:1} 50.0%{transform:translate(35.0px,6.0px);opacity:1} 52.5%{transform:translate(36.8px,5.54px);opacity:1} 55.0%{transform:translate(38.5px,4.24px);opacity:1} 57.5%{transform:translate(40.2px,2.3px);opacity:1} 60.0%{transform:translate(42.0px,0.0px);opacity:1} 62.5%{transform:translate(43.8px,-2.3px);opacity:1} 65.0%{transform:translate(45.5px,-4.24px);opacity:1} 67.5%{transform:translate(47.2px,-5.54px);opacity:1} 70.0%{transform:translate(49.0px,-6.0px);opacity:1} 72.5%{transform:translate(50.8px,-5.54px);opacity:1} 75.0%{transform:translate(52.5px,-4.24px);opacity:1} 77.5%{transform:translate(54.2px,-2.3px);opacity:1} 80.0%{transform:translate(56.0px,-0.0px);opacity:1} 82.5%{transform:translate(57.8px,2.3px);opacity:1} 85.0%{transform:translate(59.5px,4.24px);opacity:1} 87.5%{transform:translate(61.2px,5.54px);opacity:1} 90.0%{transform:translate(63.0px,6.0px);opacity:0.83} 92.5%{transform:translate(64.8px,5.54px);opacity:0.62} 95.0%{transform:translate(66.5px,4.24px);opacity:0.42} 97.5%{transform:translate(68.2px,2.3px);opacity:0.21} 100.0%{transform:translate(70.0px,0.0px);opacity:0.0} }
     @keyframes blink { 50% { opacity: 0; } }
     .portrait-wrap { transition: transform .15s ease-out; transform-style: preserve-3d; }
     .portrait-wrap:before { content: ""; position: absolute; inset: -3px; border-radius: 30px; background: conic-gradient(from var(--a, 0deg), var(--cyan), var(--blue), transparent 40%, var(--cyan)); filter: blur(14px); opacity: .55; z-index: -1; animation: spin 7s linear infinite; }
@@ -172,18 +173,70 @@
     .contact-links a { transition: .2s; } .contact-links a:hover { transform: translateY(-3px); }
     .totop { position: fixed; right: 18px; bottom: 18px; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--cyan); background: rgba(16,27,45,.92); color: var(--cyan); font-size: 1.1rem; cursor: pointer; opacity: 0; pointer-events: none; transform: translateY(12px); transition: .25s; z-index: 30; }
     .totop.show { opacity: 1; pointer-events: auto; transform: none; }
-    @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; } .portrait-wrap:before, .portrait-caption, .btn-primary:after, .hero h1 span { animation: none; } }
+    @media (prefers-reduced-motion: reduce) { .bot, .bot .eye, .rider:before, .rider:after { animation: none; } .reveal { opacity: 1; transform: none; } .portrait-wrap:before, .portrait-caption, .btn-primary:after, .hero h1 span { animation: none; } }
+
+    .rider { position: fixed; top: calc(var(--hb, 70px) - 10px); left: 0; z-index: 51; pointer-events: none; display: flex; align-items: center; gap: 6px; padding: 3px 9px; border-radius: 999px; background: #0b1524; border: 1px solid var(--cyan); color: white; font-size: .62rem; font-weight: 800; letter-spacing: .18em; box-shadow: 0 0 14px rgba(101,214,209,.55); will-change: transform; }
+    .rider:before, .rider:after { content: ""; width: 22px; height: 5px; border-radius: 3px; background: radial-gradient(circle, #fff 0 1.5px, rgba(101,214,209,.9) 2.5px, transparent 4px) -10px 50% / 10px 100% no-repeat, repeating-linear-gradient(90deg, rgba(101,214,209,.85) 0 3px, transparent 3px 7px); -webkit-mask-image: linear-gradient(90deg, transparent, #000 30%, #000 70%, transparent); mask-image: linear-gradient(90deg, transparent, #000 30%, #000 70%, transparent); animation: mini .9s linear infinite; }
+    .rider:after { animation-delay: -.45s; }
+    @keyframes mini { to { background-position: 26px 50%, 14px 0; } }
+    @media (max-width: 1000px) { .brand { font-size: .95rem; } .navlinks { gap: 11px; font-size: .8rem; } }
+    @media (max-width: 620px) { .brand { font-size: clamp(.66rem, 3.7vw, .9rem); white-space: nowrap; gap: 7px; min-width: 0; } .nav { gap: 10px; } }
+    .brand { display: inline-flex; align-items: center; gap: 9px; } .brand b { font-weight: inherit; }
+    .bot { width: 27px; height: 27px; flex: none; color: var(--cyan); filter: drop-shadow(0 0 6px rgba(101,214,209,.6)); animation: float 3.5s ease-in-out infinite; }
+    .bot .eye { transform-box: fill-box; transform-origin: center; animation: eyes 4s infinite; }
+    @keyframes eyes { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(.1); } }
+    @media (max-width: 620px) { .bot { width: 23px; height: 23px; } }
+    /* ===== Wow layer ===== */
+    @media (pointer: fine) { body.cur, body.cur a, body.cur button { cursor: none; } }
+    .cdot, .cring { position: fixed; top: 0; left: 0; pointer-events: none; z-index: 100; border-radius: 50%; display: none; }
+    body.cur .cdot, body.cur .cring { display: block; }
+    .cdot { width: 7px; height: 7px; background: var(--cyan); margin: -3.5px 0 0 -3.5px; }
+    .cring { width: 38px; height: 38px; margin: -19px 0 0 -19px; border: 1.5px solid var(--cyan); transition: width .2s, height .2s, margin .2s, background .2s; mix-blend-mode: difference; }
+    .cring.big { width: 64px; height: 64px; margin: -32px 0 0 -32px; background: rgba(101,214,209,.18); }
+    .dark-sec { background: radial-gradient(circle at 70% 30%, #1b3354, #0b1524 70%); color: white; position: relative; overflow: hidden; }
+    .dark-sec .section-title { color: white; } .dark-sec .section-intro { color: #b7c6d9; }
+    .model-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: 40px; align-items: center; }
+    .orbit { position: relative; width: min(100%, 470px); aspect-ratio: 1; margin: auto; }
+    .ring { position: absolute; left: 50%; top: 50%; border: 1px dashed #3d5a82; border-radius: 50%; transform: translate(-50%, -50%); }
+    .orbit svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .orbit line { stroke: rgba(101,214,209,.28); stroke-width: 1; }
+    .core { position: absolute; left: 50%; top: 50%; width: 24%; aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; display: grid; place-items: center; text-align: center; font-size: .66rem; font-weight: 800; letter-spacing: .04em; line-height: 1.25; background: radial-gradient(circle, #4e8cff, #1b477f); box-shadow: 0 0 0 0 rgba(78,140,255,.6); animation: pulse 2.6s infinite; }
+    @keyframes pulse { 70% { box-shadow: 0 0 0 34px rgba(78,140,255,0); } 100% { box-shadow: 0 0 0 0 rgba(78,140,255,0); } }
+    .onode { position: absolute; transform: translate(-50%, -50%); border: 1px solid var(--cyan); background: #10223b; color: white; border-radius: 999px; padding: 7px 12px; font: 700 .72rem inherit; font-family: inherit; white-space: nowrap; cursor: pointer; transition: background .2s, box-shadow .2s, color .2s; }
+    .onode.sm { border-color: #5b78a0; font-size: .64rem; padding: 5px 9px; }
+    .onode.on, .onode:hover { background: var(--cyan); color: #0b1524; box-shadow: 0 0 22px rgba(101,214,209,.7); }
+    .info { background: #ffffff0d; border: 1px solid #3b567a; border-radius: 18px; padding: 26px; min-height: 190px; backdrop-filter: blur(6px); }
+    .info h3 { margin: 0 0 8px; color: var(--cyan); font-size: 1.25rem; } .info p { margin: 0; color: #cfdbea; font-size: .92rem; }
+    .info .hint { margin-top: 16px; font-size: .72rem; color: #8ea3bd; }
+    .flow { display: grid; grid-template-columns: repeat(7, 1fr); position: relative; margin: 6px 0 56px; }
+    .flow:before, .flow:after { content: ""; position: absolute; top: 17px; left: 7%; height: 3px; border-radius: 3px; }
+    .flow:before { right: 7%; background: var(--line); } .flow:after { width: var(--p, 0%); background: linear-gradient(90deg, var(--blue), var(--cyan)); transition: width .6s ease; box-shadow: 0 0 12px var(--cyan); }
+    .stage { text-align: center; position: relative; z-index: 1; font-size: .72rem; color: var(--muted); font-weight: 600; cursor: pointer; }
+    .stage i { display: grid; place-items: center; width: 36px; height: 36px; margin: 0 auto 8px; border-radius: 50%; background: white; border: 2px solid var(--line); font-style: normal; font-weight: 800; transition: .35s; }
+    .stage.on i { background: var(--navy); color: var(--cyan); border-color: var(--cyan); transform: scale(1.12); }
+    .stage.cur i { box-shadow: 0 0 0 7px rgba(101,214,209,.25); } .stage.on { color: var(--navy); }
+    .roi { display: grid; grid-template-columns: 1.1fr .9fr; gap: 26px; background: white; border: 1px solid var(--line); border-radius: 22px; padding: 30px; box-shadow: var(--shadow); }
+    .roi label { display: block; font-size: .8rem; font-weight: 700; margin: 0 0 18px; } .roi label b { float: right; color: var(--blue); }
+    .roi input { width: 100%; accent-color: var(--blue); margin-top: 8px; }
+    .roi-out { background: linear-gradient(135deg, #10223b, #1f4571); color: white; border-radius: 16px; padding: 26px; display: flex; flex-direction: column; justify-content: center; text-align: center; }
+    .roi-out small { color: #9fb4cd; font-size: .74rem; letter-spacing: .08em; text-transform: uppercase; }
+    .roi-out strong { display: block; font-size: clamp(2.3rem, 8vw, 3.2rem); color: var(--cyan); margin: 6px 0 14px; }
+    .roi-out span { font-size: .9rem; color: #d7e2f0; }
+    .scr { font-variant-numeric: tabular-nums; }
+    @media (max-width: 850px) { .model-grid, .roi { grid-template-columns: 1fr; } }
+    @media (max-width: 620px) { .stage { font-size: .58rem; } .stage i { width: 28px; height: 28px; } .flow:before, .flow:after { top: 13px; } .onode { font-size: .62rem; padding: 5px 8px; } .roi { padding: 20px; } }
   </style>
 </head>
 <body>
   <div class="progress" id="progress"></div>
+  <div class="rider" id="rider" aria-hidden="true">ISHAN</div>
   <button class="totop" id="totop" aria-label="Back to top">↑</button>
   <header class="topbar">
     <div class="container nav">
-      <a class="brand" href="#home">ISHAN<span>.</span></a>
+      <a class="brand" href="#home"><svg class="bot" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6V3.6"/><circle cx="12" cy="2.7" r="1" fill="currentColor"/><rect x="4" y="6" width="16" height="12" rx="4"/><circle class="eye" cx="9" cy="12" r="1.4" fill="currentColor"/><circle class="eye" cx="15" cy="12" r="1.4" fill="currentColor"/><path d="M2 10.5v3M22 10.5v3M9.5 21h5"/></svg><b>Intelligent Enterprise <span>Architect</span></b></a>
       <button class="menu-btn" aria-label="Toggle navigation" aria-expanded="false" onclick="toggleMenu()">☰</button>
       <nav class="navlinks" id="navlinks" aria-label="Main navigation">
-        <a href="#about">About</a><a href="#impact">Impact</a>
+        <a href="#about">About</a><a href="#impact">Impact</a><a href="#model">Model</a>
         <a href="#approach">Approach</a><a href="#capabilities">Expertise</a><a href="#education">Education</a>
         <a class="nav-cta" href="#contact">Let's connect ↗</a>
       </nav>
@@ -225,6 +278,40 @@
           <article class="metric"><strong>1,000+</strong><span>Hours saved</span><small>Cumulative manual effort reduced through automation</small></article>
           <article class="metric"><strong>7 stages</strong><span>Production visibility</span><small>End-to-end production journey tracking</small></article>
           <article class="metric"><strong>Real-time</strong><span>Management intelligence</span><small>KPI dashboards for leadership and business functions</small></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="model" class="dark-sec">
+      <div class="container">
+        <div class="section-head">
+          <div class="kicker">Digital operating model</div>
+          <h2 class="section-title">One connected enterprise.</h2>
+          <p class="section-intro">Every capability orbits a single core. Hover or tap a node to explore how each part connects.</p>
+        </div>
+        <div class="model-grid">
+          <div class="orbit" id="orbit"><div class="ring" style="width:80%;height:80%"></div><div class="ring" style="width:46%;height:46%"></div><svg id="links"></svg><div class="core">INTELLIGENT<br>ENTERPRISE</div></div>
+          <div class="info" id="info"><h3></h3><p></p><div class="hint">↻ Orbit pauses when you hover a node</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="roi">
+      <div class="container">
+        <div class="section-head">
+          <div class="kicker">See it in motion</div>
+          <h2 class="section-title">From order to outcome, tracked.</h2>
+          <p class="section-intro">An illustrative 7-stage production journey with full visibility, and a quick estimator of what automation can return.</p>
+        </div>
+        <div class="flow" id="flow"></div>
+        <div class="roi">
+          <div>
+            <label>People doing manual work <b id="v1"></b><input id="r1" type="range" min="1" max="50" value="10"></label>
+            <label>Manual hours per person / week <b id="v2"></b><input id="r2" type="range" min="1" max="20" value="5"></label>
+            <label>Cost per hour (₹) <b id="v3"></b><input id="r3" type="range" min="200" max="2000" step="50" value="500"></label>
+            <label>Share automated <b id="v4"></b><input id="r4" type="range" min="20" max="95" value="70"></label>
+          </div>
+          <div class="roi-out"><small>Estimated annual savings</small><strong id="o1">₹0</strong><span id="o2"></span></div>
         </div>
       </div>
     </section>
@@ -357,7 +444,6 @@
       const secs = links.map(a => document.querySelector(a.getAttribute("href")));
       function onScroll() {
         const h = document.documentElement, p = h.scrollTop / (h.scrollHeight - h.clientHeight || 1);
-        bar.style.width = (p * 100) + "%";
         top.classList.toggle("show", h.scrollTop > 600);
         let cur = -1; secs.forEach((s, i) => { if (s && s.getBoundingClientRect().top < innerHeight * .4) cur = i; });
         links.forEach((a, i) => a.classList.toggle("active", i === cur));
@@ -446,6 +532,81 @@
       }
       if (!reduce) draw();
     })();
+  </script>
+
+  <script>
+  (function () {
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches, $ = q => document.querySelector(q);
+
+
+    // ISHAN tag riding the progress bar
+    const rider = $("#rider");
+    function ride() {
+      const h = document.documentElement, p = h.scrollTop / (h.scrollHeight - h.clientHeight || 1), w = rider.offsetWidth;
+      h.style.setProperty("--hb", document.querySelector(".topbar").offsetHeight + "px");
+      const x = p * (h.clientWidth - w); rider.style.transform = `translateX(${x}px)`; document.getElementById("progress").style.width = (x + w / 2) + "px";
+    }
+    addEventListener("scroll", ride, { passive: true }); addEventListener("resize", ride); addEventListener("load", ride); ride();
+
+    // Custom cursor + magnetic buttons
+    if (matchMedia("(pointer: fine)").matches && !reduce) {
+      document.body.classList.add("cur");
+      const d = document.createElement("div"), r = document.createElement("div"); d.className = "cdot"; r.className = "cring";
+      document.body.append(d, r); let x = 0, y = 0, rx = 0, ry = 0;
+      addEventListener("pointermove", e => { x = e.clientX; y = e.clientY; d.style.transform = `translate(${x}px,${y}px)`; r.classList.toggle("big", !!e.target.closest("a,button,.cap,.metric,input")); });
+      (function f() { rx += (x - rx) * .16; ry += (y - ry) * .16; r.style.transform = `translate(${rx}px,${ry}px)`; requestAnimationFrame(f); })();
+      document.querySelectorAll(".btn,.nav-cta,.contact-links a,.brand").forEach(b => {
+        b.addEventListener("pointermove", e => { const q = b.getBoundingClientRect(); b.style.transform = `translate(${(e.clientX - q.left - q.width / 2) * .25}px,${(e.clientY - q.top - q.height / 2) * .35}px)`; });
+        b.addEventListener("pointerleave", () => b.style.transform = "");
+      });
+    }
+
+    // Text-scramble on section titles
+    const G = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#%&";
+    function scramble(el) {
+      if (reduce || el.children.length) return; const t = el.textContent; let f = 0;
+      (function s() { el.textContent = [...t].map((c, i) => c === " " || i < f / 2 ? c : G[Math.random() * G.length | 0]).join(""); if (f++ < t.length * 2) requestAnimationFrame(s); else el.textContent = t; })();
+    }
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { io.unobserve(e.target); e.target.classList.contains("section-title") ? scramble(e.target) : e.target.classList.add("in"); } }), { threshold: .3 });
+    document.querySelectorAll(".section-title").forEach(t => io.observe(t));
+    document.querySelectorAll("#model .orbit, #model .info, .flow, .roi").forEach(t => { t.classList.add("reveal"); io.observe(t); });
+
+    // Orbit graphic
+    const outer = [["Strategy", "Aligning technology roadmaps to business goals, so every system earns its place."], ["Enterprise Systems", "ERP, CRM and core platforms designed as one connected backbone."], ["Business Intelligence", "Real-time KPI dashboards that turn data into leadership decisions."], ["Automation", "Removing manual effort and rework from everyday workflows."], ["AI-enabled", "Applying intelligence where it speeds up decisions and execution."], ["People & Change", "Adoption, training and ownership, because systems only work when people do."]];
+    const inner = [["Process", "Understanding how the business actually works before building anything."], ["Workflow", "Clear, measurable flows from request to outcome."], ["Accountability", "Visibility that makes ownership and follow-through natural."]];
+    const orb = $("#orbit"), svg = $("#links"), info = $("#info"), nodes = []; let paused = false;
+    function show(n) { info.querySelector("h3").textContent = n.d[0]; info.querySelector("p").textContent = n.d[1]; nodes.forEach(m => m.el.classList.toggle("on", m === n)); }
+    [[outer, .4, 1], [inner, .23, -1.3]].forEach(([arr, rad, sp]) => arr.forEach((d, i) => {
+      const el = document.createElement("button"); el.className = "onode" + (rad < .3 ? " sm" : ""); el.textContent = d[0];
+      const ln = document.createElementNS("http://www.w3.org/2000/svg", "line"); svg.appendChild(ln);
+      const n = { el, ln, d, rad, sp, a: i / arr.length * Math.PI * 2 }; nodes.push(n); orb.appendChild(el);
+      el.onmouseenter = el.onfocus = el.onclick = () => { paused = true; show(n); }; el.onmouseleave = el.onblur = () => paused = false;
+    }));
+    show(nodes[0]); let last = performance.now();
+    (function loop(t) {
+      const W = orb.clientWidth, dt = t - last; last = t; svg.setAttribute("viewBox", `0 0 ${W} ${W}`);
+      nodes.forEach(n => { if (!paused && !reduce) n.a += dt * .00028 * n.sp; const x = W / 2 + Math.cos(n.a) * W * n.rad, y = W / 2 + Math.sin(n.a) * W * n.rad;
+        n.el.style.left = x + "px"; n.el.style.top = y + "px"; n.ln.setAttribute("x1", W / 2); n.ln.setAttribute("y1", W / 2); n.ln.setAttribute("x2", x); n.ln.setAttribute("y2", y); });
+      requestAnimationFrame(loop);
+    })(last);
+
+    // 7-stage flow
+    const st = ["Planning", "Material", "Cutting", "Assembly", "Quality", "Packing", "Dispatch"], fl = $("#flow"); let cur = 0, hold = false;
+    st.forEach((n, i) => { const d = document.createElement("div"); d.className = "stage"; d.innerHTML = `<i>${i + 1}</i>${n}`; d.onmouseenter = () => { hold = true; cur = i; paint(); }; d.onmouseleave = () => hold = false; fl.appendChild(d); });
+    function paint() { [...fl.children].forEach((c, i) => { c.classList.toggle("on", i <= cur); c.classList.toggle("cur", i === cur); }); fl.style.setProperty("--p", (cur / 6 * 86) + "%"); }
+    paint(); setInterval(() => { if (!hold) { cur = (cur + 1) % 7; paint(); } }, 1100);
+
+    // ROI estimator
+    const inr = v => v >= 1e7 ? "₹" + (v / 1e7).toFixed(2) + " Cr" : v >= 1e5 ? "₹" + (v / 1e5).toFixed(1) + " L" : "₹" + Math.round(v).toLocaleString("en-IN");
+    let shown = 0, target = 0;
+    function calc() {
+      const [p, h, c, a] = [1, 2, 3, 4].map(i => +$("#r" + i).value);
+      $("#v1").textContent = p; $("#v2").textContent = h + " h"; $("#v3").textContent = "₹" + c; $("#v4").textContent = a + "%";
+      target = p * h * 52 * c * a / 100; $("#o2").textContent = Math.round(p * h * 52 * a / 100).toLocaleString("en-IN") + " hours freed every year";
+    }
+    document.querySelectorAll(".roi input").forEach(i => i.oninput = calc); calc();
+    (function tick() { shown += (target - shown) * .12; $("#o1").textContent = inr(Math.abs(target - shown) < 1 ? target : shown); requestAnimationFrame(tick); })();
+  })();
   </script>
 </body>
 </html>
