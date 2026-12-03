@@ -139,9 +139,45 @@
       .contact-links { margin-top: 25px; }
     }
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *:before, *:after { transition: none !important; } }
+
+    /* ===== Interactive layer ===== */
+    .progress { position: fixed; top: 0; left: 0; height: 3px; width: 0; z-index: 50; background: linear-gradient(90deg, var(--blue), var(--cyan)); }
+    #net { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .7; pointer-events: none; }
+    .hero .container { position: relative; z-index: 1; }
+    .hero h1 span { background: linear-gradient(90deg, var(--cyan), var(--blue), var(--cyan)); background-size: 200% auto; -webkit-background-clip: text; background-clip: text; color: transparent; animation: shine 6s linear infinite; }
+    @keyframes shine { to { background-position: 200% center; } }
+    .typed { display: inline-block; min-height: 1.6em; color: var(--cyan); font-weight: 700; font-size: 1.02rem; margin: 0 0 14px; }
+    .typed:after { content: "|"; margin-left: 2px; animation: blink 1s steps(1) infinite; }
+    @keyframes blink { 50% { opacity: 0; } }
+    .portrait-wrap { transition: transform .15s ease-out; transform-style: preserve-3d; }
+    .portrait-wrap:before { content: ""; position: absolute; inset: -3px; border-radius: 30px; background: conic-gradient(from var(--a, 0deg), var(--cyan), var(--blue), transparent 40%, var(--cyan)); filter: blur(14px); opacity: .55; z-index: -1; animation: spin 7s linear infinite; }
+    @property --a { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+    @keyframes spin { to { --a: 360deg; } }
+    .portrait-caption { animation: float 4.5s ease-in-out infinite; }
+    @keyframes float { 50% { transform: translateY(-8px); } }
+    .navlinks a.active:not(.nav-cta) { color: white; box-shadow: 0 2px 0 var(--cyan); }
+    .reveal { opacity: 0; transform: translateY(30px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1); transition-delay: var(--d, 0s); }
+    .reveal.in { opacity: 1; transform: none; }
+    .metric, .journey-card, .cap { position: relative; overflow: hidden; transition: transform .2s ease-out, box-shadow .25s ease, border-color .25s ease; }
+    .metric:before, .journey-card:before, .cap:before { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .25s; background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgba(78,140,255,.16), transparent 70%); }
+    .metric:hover:before, .journey-card:hover:before, .cap:hover:before { opacity: 1; }
+    .metric:hover, .journey-card:hover { box-shadow: var(--shadow); border-color: #bcd2f2; }
+    .cap:hover { border-color: var(--cyan); }
+    .metric strong { background: linear-gradient(120deg, #1b477f, #4e8cff); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .pill { transition: .2s; cursor: default; } .pill:hover { background: var(--navy); color: var(--cyan); transform: translateY(-3px); }
+    .btn:active { transform: scale(.96); }
+    .btn-primary { position: relative; overflow: hidden; }
+    .btn-primary:after { content: ""; position: absolute; top: 0; left: -75%; width: 50%; height: 100%; background: linear-gradient(90deg, transparent, rgba(255,255,255,.55), transparent); transform: skewX(-20deg); animation: sweep 3.5s ease-in-out infinite; }
+    @keyframes sweep { 60%, 100% { left: 130%; } }
+    .contact-links a { transition: .2s; } .contact-links a:hover { transform: translateY(-3px); }
+    .totop { position: fixed; right: 18px; bottom: 18px; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--cyan); background: rgba(16,27,45,.92); color: var(--cyan); font-size: 1.1rem; cursor: pointer; opacity: 0; pointer-events: none; transform: translateY(12px); transition: .25s; z-index: 30; }
+    .totop.show { opacity: 1; pointer-events: auto; transform: none; }
+    @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; } .portrait-wrap:before, .portrait-caption, .btn-primary:after, .hero h1 span { animation: none; } }
   </style>
 </head>
 <body>
+  <div class="progress" id="progress"></div>
+  <button class="totop" id="totop" aria-label="Back to top">↑</button>
   <header class="topbar">
     <div class="container nav">
       <a class="brand" href="#home">ISHAN<span>.</span></a>
@@ -156,10 +192,12 @@
 
   <main>
     <section class="hero" id="home">
+      <canvas id="net" aria-hidden="true"></canvas>
       <div class="container hero-grid">
         <div>
           <div class="eyebrow">Business technology · Transformation · Intelligence</div>
           <h1>Ishan <span>Luthra.</span></h1>
+          <div class="typed" id="typed" aria-label="Digital Transformation Leader"></div>
           <h2>Shaping the intelligent enterprise through strategy, connected systems and technology-led transformation.</h2>
           <p class="hero-copy">I am a digital transformation and enterprise systems leader working at the intersection of business strategy, technology, automation and analytics. I help organisations move beyond fragmented processes by building connected, measurable and scalable ways of working.</p>
           <div class="hero-actions">
@@ -308,6 +346,106 @@
         document.querySelector(".menu-btn").setAttribute("aria-expanded", "false");
       });
     });
+
+    (function () {
+      const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const $ = (q, c = document) => [...c.querySelectorAll(q)];
+
+      // Scroll progress, back-to-top, active nav
+      const bar = document.getElementById("progress"), top = document.getElementById("totop");
+      const links = $("#navlinks a[href^='#']:not(.nav-cta)");
+      const secs = links.map(a => document.querySelector(a.getAttribute("href")));
+      function onScroll() {
+        const h = document.documentElement, p = h.scrollTop / (h.scrollHeight - h.clientHeight || 1);
+        bar.style.width = (p * 100) + "%";
+        top.classList.toggle("show", h.scrollTop > 600);
+        let cur = -1; secs.forEach((s, i) => { if (s && s.getBoundingClientRect().top < innerHeight * .4) cur = i; });
+        links.forEach((a, i) => a.classList.toggle("active", i === cur));
+      }
+      addEventListener("scroll", onScroll, { passive: true }); onScroll();
+      top.onclick = () => scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+
+      // Typed role rotator
+      const el = document.getElementById("typed");
+      const words = ["Digital Transformation Leader", "Enterprise Systems Architect", "Business Intelligence Builder", "Automation & AI Strategist"];
+      if (reduce) el.textContent = words[0]; else {
+        let w = 0, c = 0, del = false;
+        (function tick() {
+          const word = words[w];
+          el.textContent = word.slice(0, c);
+          if (!del && c === word.length) { del = true; return setTimeout(tick, 1600); }
+          if (del && c === 0) { del = false; w = (w + 1) % words.length; }
+          c += del ? -1 : 1; setTimeout(tick, del ? 35 : 70);
+        })();
+      }
+
+      // Reveal on scroll (staggered) + count-up metrics
+      const targets = $(".section-head, .metric, .about-grid > *, .journey-card, .cap, .statement, .contact-inner > *");
+      targets.forEach(t => { t.classList.add("reveal"); t.style.setProperty("--d", ((t.parentElement ? [...t.parentElement.children].indexOf(t) : 0) % 4) * .08 + "s"); });
+      function count(strong) {
+        const m = strong.textContent.match(/^(\D*)([\d,]+)(.*)$/); if (!m || reduce) return;
+        const end = +m[2].replace(/,/g, ""), t0 = performance.now(), dur = 1400;
+        (function f(now) {
+          const k = Math.min(1, (now - t0) / dur), v = Math.round(end * (1 - Math.pow(1 - k, 3)));
+          strong.textContent = m[1] + v.toLocaleString("en-US") + m[3];
+          if (k < 1) requestAnimationFrame(f);
+        })(t0);
+      }
+      const io = new IntersectionObserver(es => es.forEach(e => {
+        if (!e.isIntersecting) return;
+        e.target.classList.add("in"); io.unobserve(e.target);
+        const s = e.target.querySelector && e.target.querySelector(".metric strong"); if (s) count(s);
+      }), { threshold: .15 });
+      targets.forEach(t => io.observe(t));
+
+      // Spotlight + tilt on cards
+      $(".metric, .journey-card, .cap").forEach(card => {
+        card.addEventListener("pointermove", e => {
+          const r = card.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+          card.style.setProperty("--mx", x + "px"); card.style.setProperty("--my", y + "px");
+          if (!reduce && e.pointerType === "mouse") card.style.transform = `perspective(700px) rotateX(${(.5 - y / r.height) * 6}deg) rotateY(${(x / r.width - .5) * 8}deg) translateY(-3px)`;
+        });
+        card.addEventListener("pointerleave", () => card.style.transform = "");
+      });
+
+      // Portrait parallax tilt
+      const pw = document.querySelector(".portrait-wrap"), hero = document.getElementById("home");
+      if (!reduce) {
+        hero.addEventListener("pointermove", e => {
+          if (e.pointerType !== "mouse") return;
+          const r = hero.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+          pw.style.transform = `perspective(900px) rotateY(${x * 10}deg) rotateX(${-y * 8}deg)`;
+        });
+        hero.addEventListener("pointerleave", () => pw.style.transform = "");
+      }
+
+      // Interactive particle network in hero
+      const cv = document.getElementById("net"), ctx = cv.getContext("2d");
+      let W, H, pts = [], mouse = { x: -999, y: -999 };
+      function size() { W = cv.width = hero.clientWidth; H = cv.height = hero.clientHeight; const n = Math.min(70, Math.round(W * H / 16000)); pts = Array.from({ length: n }, () => ({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .35, vy: (Math.random() - .5) * .35 })); }
+      size(); addEventListener("resize", size);
+      hero.addEventListener("pointermove", e => { const r = hero.getBoundingClientRect(); mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top; });
+      hero.addEventListener("pointerleave", () => mouse.x = mouse.y = -999);
+      let visible = true; new IntersectionObserver(e => visible = e[0].isIntersecting).observe(hero);
+      function draw() {
+        if (visible) {
+          ctx.clearRect(0, 0, W, H);
+          pts.forEach((p, i) => {
+            p.x += p.vx; p.y += p.vy;
+            if (p.x < 0 || p.x > W) p.vx *= -1; if (p.y < 0 || p.y > H) p.vy *= -1;
+            const dx = mouse.x - p.x, dy = mouse.y - p.y, d = Math.hypot(dx, dy);
+            if (d < 140) { p.x -= dx / d * .6; p.y -= dy / d * .6; }
+            ctx.fillStyle = "rgba(101,214,209,.8)"; ctx.beginPath(); ctx.arc(p.x, p.y, 1.8, 0, 7); ctx.fill();
+            for (let j = i + 1; j < pts.length; j++) {
+              const q = pts[j], dd = Math.hypot(p.x - q.x, p.y - q.y);
+              if (dd < 120) { ctx.strokeStyle = `rgba(101,214,209,${.22 * (1 - dd / 120)})`; ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.stroke(); }
+            }
+          });
+        }
+        requestAnimationFrame(draw);
+      }
+      if (!reduce) draw();
+    })();
   </script>
 </body>
 </html>
