@@ -186,6 +186,77 @@
     .bot .eye { transform-box: fill-box; transform-origin: center; animation: eyes 4s infinite; }
     @keyframes eyes { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(.1); } }
     @media (max-width: 620px) { .bot { width: 23px; height: 23px; } }
+    /* ===== Philosophy ===== */
+    .phil .blob { position: absolute; border-radius: 50%; filter: blur(70px); opacity: .32; animation: drift 14s ease-in-out infinite alternate; pointer-events: none; }
+    .phil .b1 { width: 320px; height: 320px; background: #4e8cff; left: -90px; top: 8%; } .phil .b2 { width: 280px; height: 280px; background: #65d6d1; right: -70px; bottom: 18%; animation-delay: -6s; }
+    @keyframes drift { to { transform: translate(70px, -50px) scale(1.25); } }
+    .phil .container { position: relative; z-index: 1; }
+    .rail { position: relative; margin: 14px 0 40px; padding-left: 46px; }
+    .rail:before { content: ""; position: absolute; left: 15px; top: 8px; bottom: 8px; width: 2px; background: #2d4668; }
+    .rail-fill { position: absolute; left: 15px; top: 8px; width: 2px; height: 0; background: linear-gradient(var(--blue), var(--cyan)); box-shadow: 0 0 12px var(--cyan); }
+    .rail-orb { position: absolute; left: 9px; top: 8px; width: 14px; height: 14px; margin-top: -7px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 4px rgba(101,214,209,.35), 0 0 18px 4px var(--cyan); }
+    .step { position: relative; display: flex; gap: 18px; align-items: flex-start; padding: 22px; margin-bottom: 18px; border: 1px solid #2d4668; border-radius: 18px; background: rgba(255,255,255,.04); opacity: .4; transform: translateX(26px) scale(.98); transition: all .6s cubic-bezier(.2,.7,.2,1); overflow: hidden; }
+    .step:before { content: attr(data-n); position: absolute; right: 16px; top: -2px; font-size: 4.6rem; font-weight: 800; line-height: 1; color: transparent; -webkit-text-stroke: 1px #35547c; transition: all .6s; }
+    .step.act { opacity: 1; transform: none; border-color: var(--cyan); background: rgba(101,214,209,.07); box-shadow: 0 0 36px rgba(101,214,209,.18); }
+    .step.act:before { -webkit-text-stroke-color: var(--cyan); color: rgba(101,214,209,.1); }
+    .step.act:after { content: ""; position: absolute; top: 0; left: -60%; width: 40%; height: 100%; background: linear-gradient(90deg, transparent, rgba(255,255,255,.1), transparent); transform: skewX(-20deg); animation: sweep 4s ease-in-out infinite; }
+    .dotm { position: absolute; left: -37px; top: 30px; width: 12px; height: 12px; border-radius: 50%; background: #10223b; border: 2px solid #3d5a82; transition: .4s; }
+    .step.act .dotm { background: var(--cyan); border-color: var(--cyan); box-shadow: 0 0 14px var(--cyan); }
+    .ico { flex: none; width: 52px; height: 52px; border-radius: 14px; background: #10223b; border: 1px solid #3d5a82; display: grid; place-items: center; color: var(--cyan); position: relative; z-index: 1; }
+    .step h3 { margin: 2px 0 6px; color: white; font-size: 1.15rem; position: relative; z-index: 1; } .step p { margin: 0; color: #b9c8dc; font-size: .92rem; max-width: 560px; position: relative; z-index: 1; }
+    .rp { transform-box: fill-box; transform-origin: center; animation: rip 2.2s ease-out infinite; }
+    @keyframes rip { from { transform: scale(.4); opacity: 1; } to { transform: scale(2.4); opacity: 0; } }
+    .dash { stroke-dasharray: 3 3; animation: dashm 1s linear infinite; } @keyframes dashm { to { stroke-dashoffset: -12; } }
+    .pk { animation: pkm 1.2s linear infinite; } @keyframes pkm { from { transform: translateX(0); opacity: 1; } to { transform: translateX(14px); opacity: .2; } }
+    .bar { transform-box: fill-box; transform-origin: bottom; animation: barm 1.4s ease-in-out infinite alternate; } @keyframes barm { from { transform: scaleY(.3); } to { transform: scaleY(1); } }
+    .vision { position: relative; padding: 32px; border-radius: 22px; background: #0b1524; isolation: isolate; overflow: hidden; }
+    .vision:before { content: ""; position: absolute; inset: -2px; z-index: -2; background: conic-gradient(from var(--a, 0deg), var(--cyan), var(--blue), transparent 35%, var(--cyan)); animation: spin 6s linear infinite; }
+    .vision:after { content: ""; position: absolute; inset: 2px; border-radius: 20px; background: #0b1524; z-index: -1; }
+    .vtag { color: var(--cyan); font-weight: 800; letter-spacing: .22em; font-size: .78rem; }
+    .vision p { font-size: 1.2rem; line-height: 1.55; color: #fff; margin: 14px 0 0; letter-spacing: -.02em; }
+    .vision .w { display: inline-block; opacity: 0; transform: translateY(14px); transition: opacity .5s, transform .5s; transition-delay: calc(var(--i) * 45ms); }
+    .vision.in .w { opacity: 1; transform: none; }
+    @media (max-width: 620px) { .step { padding: 18px 16px; gap: 12px; } .ico { width: 44px; height: 44px; } .step:before { font-size: 3.4rem; } .rail { padding-left: 38px; } .dotm { left: -29px; } .rail:before, .rail-fill { left: 11px; } .rail-orb { left: 5px; } }
+    .portrait-wrap { padding: 3px; border-radius: 31px; background: conic-gradient(from var(--a, 0deg), var(--cyan), var(--blue), transparent 35%, var(--cyan)); animation: spin 6s linear infinite; box-shadow: 0 0 34px rgba(101,214,209,.28); }
+    .portrait { border: 0; }
+    /* ===== Page-wide animation layer ===== */
+    .statement { position: relative; }
+    .ringed { --bg: #fff; border: 2px solid transparent !important; background: linear-gradient(var(--bg), var(--bg)) padding-box, conic-gradient(from var(--a, 0deg), var(--cyan), var(--blue), transparent 35%, var(--cyan)) border-box !important; animation: spin 6s linear infinite; animation-play-state: paused; }
+    .ringed.vis { animation-play-state: running; }
+    .cap.ringed { --bg: #172943; } .statement.ringed { --bg: var(--navy); } .info.ringed { --bg: #14253f; }
+    .reveal.in.ringed:is(.metric, .journey-card, .cap) { animation: flip .8s cubic-bezier(.2,.7,.2,1) backwards, spin 6s linear infinite; animation-delay: var(--d, 0s), 0s; }
+    @keyframes flip { from { opacity: 0; transform: perspective(800px) rotateX(-30deg) translateY(34px); } }
+    .wr .w { display: inline-block; opacity: 0; transform: translateY(12px); transition: opacity .5s, transform .5s; transition-delay: calc(var(--i) * 32ms); }
+    .wr.in .w { opacity: 1; transform: none; }
+    .path { display: grid; grid-template-columns: repeat(4, 1fr); position: relative; margin-top: 30px; }
+    .path:before, .path:after { content: ""; position: absolute; top: 13px; left: 12.5%; height: 3px; border-radius: 3px; }
+    .path:before { right: 12.5%; background: var(--line); }
+    .path:after { width: var(--p, 0%); background: linear-gradient(90deg, var(--blue), var(--cyan)); box-shadow: 0 0 10px var(--cyan); transition: width .7s ease; }
+    .pstep { text-align: center; position: relative; z-index: 1; font-size: .66rem; font-weight: 700; color: var(--muted); line-height: 1.25; padding: 0 3px; transition: color .4s; }
+    .pstep i { display: block; width: 26px; height: 26px; margin: 0 auto 8px; border-radius: 50%; background: #fff; border: 2px solid var(--line); transition: .4s; }
+    .pstep.on { color: var(--navy); } .pstep.on i { background: var(--navy); border-color: var(--cyan); box-shadow: 0 0 0 5px rgba(101,214,209,.25), 0 0 14px var(--cyan); }
+    .pill-row .pill { animation: bobs 3.6s ease-in-out infinite; } .pill-row .pill:nth-child(2) { animation-delay: -.9s; } .pill-row .pill:nth-child(3) { animation-delay: -1.8s; } .pill-row .pill:nth-child(4) { animation-delay: -2.7s; }
+    @keyframes bobs { 50% { transform: translateY(-5px); } }
+    .about-copy p { border-left: 2px solid var(--line); padding-left: 14px; transition: border-color .6s; } .about-copy p.in { border-left-color: var(--cyan); }
+    .marq { overflow: hidden; margin-top: 26px; -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
+    .marq + .marq { margin-top: 10px; }
+    .track { display: flex; width: max-content; animation: marq 40s linear infinite; } .marq.rev .track { animation-direction: reverse; animation-duration: 48s; }
+    .track span { margin-right: 10px; border: 1px solid #344761; border-radius: 999px; padding: 7px 14px; font-size: .75rem; font-weight: 700; color: #cfe3f5; background: #12233c; white-space: nowrap; }
+    .track span:nth-child(3n) { color: var(--cyan); border-color: var(--cyan); }
+    @keyframes marq { to { transform: translateX(-50%); } }
+    .cap.lit { border-color: var(--cyan); box-shadow: 0 0 26px rgba(101,214,209,.3); } .cap.lit h3 { text-shadow: 0 0 12px var(--cyan); }
+    .badge { width: 42px; height: 42px; border-radius: 12px; background: linear-gradient(135deg, #10223b, #1f4571); color: var(--cyan); display: grid; place-items: center; margin-bottom: 12px; animation: bobs 4s ease-in-out infinite; box-shadow: 0 6px 16px rgba(16,34,59,.25); }
+    .badge svg { width: 22px; height: 22px; }
+    .chk { stroke-dasharray: 22; stroke-dashoffset: 22; } .journey-card.in .chk { animation: draw 1s .5s forwards ease-out; } @keyframes draw { to { stroke-dashoffset: 0; } }
+    .contact { position: relative; overflow: hidden; } .contact-inner { position: relative; z-index: 1; }
+    .contact:before, .contact:after { content: ""; position: absolute; right: 6%; top: 50%; width: 460px; height: 460px; margin-top: -230px; border-radius: 50%; border: 1px solid rgba(101,214,209,.55); animation: ripc 5s ease-out infinite; pointer-events: none; }
+    .contact:after { animation-delay: -2.5s; } @keyframes ripc { from { transform: scale(.15); opacity: .9; } to { transform: scale(1.5); opacity: 0; } }
+    .contact .section-title { background: linear-gradient(90deg, #fff, var(--cyan), #fff); background-size: 200% auto; -webkit-background-clip: text; background-clip: text; color: transparent; animation: shine 6s linear infinite; }
+    .live { display: inline-flex; align-items: center; gap: 8px; font-size: .74rem; font-weight: 700; color: #cfe3f5; border: 1px solid #3d5a82; border-radius: 999px; padding: 5px 12px; margin-bottom: 14px; }
+    .live i { width: 8px; height: 8px; border-radius: 50%; background: #4ade80; animation: pulseg 1.8s infinite; } @keyframes pulseg { 0% { box-shadow: 0 0 0 0 rgba(74,222,128,.6); } 70%, 100% { box-shadow: 0 0 0 9px rgba(74,222,128,0); } }
+    .contact-links a:first-child { background: var(--cyan); color: #0b1524; border-color: var(--cyan); font-weight: 800; animation: pulsebtn 2.4s infinite; }
+    @keyframes pulsebtn { 0% { box-shadow: 0 0 0 0 rgba(101,214,209,.6); } 70%, 100% { box-shadow: 0 0 0 14px rgba(101,214,209,0); } }
+    @media (max-width: 620px) { .contact:before, .contact:after { right: -30%; } .pstep { font-size: .6rem; } }
     /* ===== Wow layer ===== */
     @media (pointer: fine) { body.cur, body.cur a, body.cur button { cursor: none; } }
     .cdot, .cring { position: fixed; top: 0; left: 0; pointer-events: none; z-index: 100; border-radius: 50%; display: none; }
@@ -274,9 +345,9 @@
           <p class="section-intro">Selected outcomes from building and improving enterprise systems, reporting and workflows across business functions.</p>
         </div>
         <div class="metrics">
-          <article class="metric"><strong>₹12L+</strong><span>Annual savings</span><small>Through an in-house production tracking system</small></article>
+          <article class="metric"><strong>₹50L+</strong><span>Annual savings</span><small>Through automated systems and manpower optimisation</small></article>
           <article class="metric"><strong>1,000+</strong><span>Hours saved</span><small>Cumulative manual effort reduced through automation</small></article>
-          <article class="metric"><strong>7 stages</strong><span>Production visibility</span><small>End-to-end production journey tracking</small></article>
+          <article class="metric"><strong>Process Stages</strong><span>End-to-end visibility</span><small>Every process stage tracked in one connected system, from end to end</small></article>
           <article class="metric"><strong>Real-time</strong><span>Management intelligence</span><small>KPI dashboards for leadership and business functions</small></article>
         </div>
       </div>
@@ -291,27 +362,7 @@
         </div>
         <div class="model-grid">
           <div class="orbit" id="orbit"><div class="ring" style="width:80%;height:80%"></div><div class="ring" style="width:46%;height:46%"></div><svg id="links"></svg><div class="core">INTELLIGENT<br>ENTERPRISE</div></div>
-          <div class="info" id="info"><h3></h3><p></p><div class="hint">↻ Orbit pauses when you hover a node</div></div>
-        </div>
-      </div>
-    </section>
-
-    <section id="roi">
-      <div class="container">
-        <div class="section-head">
-          <div class="kicker">See it in motion</div>
-          <h2 class="section-title">From order to outcome, tracked.</h2>
-          <p class="section-intro">An illustrative 7-stage production journey with full visibility, and a quick estimator of what automation can return.</p>
-        </div>
-        <div class="flow" id="flow"></div>
-        <div class="roi">
-          <div>
-            <label>People doing manual work <b id="v1"></b><input id="r1" type="range" min="1" max="50" value="10"></label>
-            <label>Manual hours per person / week <b id="v2"></b><input id="r2" type="range" min="1" max="20" value="5"></label>
-            <label>Cost per hour (₹) <b id="v3"></b><input id="r3" type="range" min="200" max="2000" step="50" value="500"></label>
-            <label>Share automated <b id="v4"></b><input id="r4" type="range" min="20" max="95" value="70"></label>
-          </div>
-          <div class="roi-out"><small>Estimated annual savings</small><strong id="o1">₹0</strong><span id="o2"></span></div>
+          <div class="info" id="info"><h3></h3><p></p><div class="hint">Nodes light up automatically · tap or hover to explore</div></div>
         </div>
       </div>
     </section>
@@ -327,6 +378,7 @@
             <div class="quote-mark">“</div>
             <p>I believe the strongest digital transformations happen when technology is designed around how the business actually works — not the other way around.</p>
           </div>
+          <div class="path" id="path"><div class="pstep"><i></i>Teaching &amp; team leadership</div><div class="pstep"><i></i>Industry systems &amp; BI</div><div class="pstep"><i></i>Enterprise systems &amp; CRM</div><div class="pstep"><i></i>Future-state architecture</div></div>
         </div>
         <div class="about-copy">
           <p>My career began in engineering education, where I spent more than a decade teaching, leading teams and introducing performance dashboards and digital support processes. I then moved into industry, building digital-process, systems and business intelligence capabilities from the ground up.</p>
@@ -339,23 +391,21 @@
         </div>
       </div>
     </section>
-<section id="approach">
+<section id="approach" class="dark-sec phil">
+      <div class="blob b1"></div><div class="blob b2"></div>
       <div class="container">
         <div class="section-head">
           <div class="kicker">Leadership philosophy</div>
           <h2 class="section-title">Transformation that starts with business value.</h2>
           <p class="section-intro">My approach combines business understanding, process design, reliable data and technology adoption — so transformation delivers value beyond implementation.</p>
         </div>
-        <div class="journey">
-          <article class="journey-card"><h3>01 · Understand the business</h3><p>Map processes, stakeholders, pain points, decision needs and measurable outcomes before selecting technology.</p></article>
-          <article class="journey-card"><h3>02 · Design the operating model</h3><p>Define ownership, workflows, controls, system boundaries and the future-state architecture.</p></article>
-          <article class="journey-card"><h3>03 · Connect data and systems</h3><p>Build dependable integrations, shared data definitions, dashboards and automation around business priorities.</p></article>
-          <article class="journey-card"><h3>04 · Embed adoption and value</h3><p>Establish governance, enable teams, monitor usage and continuously improve against business outcomes.</p></article>
+        <div class="rail" id="rail"><div class="rail-fill" id="railfill"></div><div class="rail-orb" id="railorb"></div>
+          <article class="step" data-n="01"><i class="dotm"></i><div class="ico"><svg width="30" height="30" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="16" cy="16" r="3" fill="currentColor"/><circle class="rp" cx="16" cy="16" r="6"/><circle class="rp" style="animation-delay:-1.1s" cx="16" cy="16" r="6"/></svg></div><div><h3>Understand the business</h3><p>Map processes, stakeholders, pain points, decision needs and measurable outcomes before selecting technology.</p></div></article>
+          <article class="step" data-n="02"><i class="dotm"></i><div class="ico"><svg width="30" height="30" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8"><path class="dash" d="M6 24L16 8L26 24Z"/><circle cx="6" cy="24" r="3" fill="currentColor"/><circle cx="16" cy="8" r="3" fill="currentColor"/><circle cx="26" cy="24" r="3" fill="currentColor"/></svg></div><div><h3>Design the operating model</h3><p>Define ownership, workflows, controls, system boundaries and the future-state architecture.</p></div></article>
+          <article class="step" data-n="03"><i class="dotm"></i><div class="ico"><svg width="30" height="30" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8"><path class="dash" d="M7 16H25"/><circle cx="5" cy="16" r="3.5"/><circle cx="27" cy="16" r="3.5"/><circle class="pk" cx="9" cy="16" r="2" fill="currentColor" stroke="none"/></svg></div><div><h3>Connect data and systems</h3><p>Build dependable integrations, shared data definitions, dashboards and automation around business priorities.</p></div></article>
+          <article class="step" data-n="04"><i class="dotm"></i><div class="ico"><svg width="30" height="30" viewBox="0 0 32 32" fill="currentColor"><rect class="bar" x="5" y="6" width="5" height="22" rx="1.5"/><rect class="bar" style="animation-delay:-.5s" x="13.5" y="6" width="5" height="22" rx="1.5"/><rect class="bar" style="animation-delay:-1s" x="22" y="6" width="5" height="22" rx="1.5"/></svg></div><div><h3>Embed adoption and value</h3><p>Establish governance, enable teams, monitor usage and continuously improve against business outcomes.</p></div></article>
         </div>
-        <div class="statement" style="margin-top:22px">
-          <div class="quote-mark">VISION</div>
-          <p>My long-term ambition is to help organisations evolve towards a connected digital operating model — bringing people, processes, information and intelligent workflows together.</p>
-        </div>
+        <div class="vision" id="vision"><span class="vtag">VISION</span><p id="vp">My long-term ambition is to help organisations evolve towards a connected digital operating model — bringing people, processes, information and intelligent workflows together.</p></div>
       </div>
     </section>
 <section class="capabilities" id="capabilities">
@@ -365,6 +415,8 @@
           <h2 class="section-title">Connecting strategy, people, process and technology.</h2>
           <p class="section-intro">A multidisciplinary toolkit spanning strategy, enterprise platforms, analytics and hands-on automation.</p>
         </div>
+        <div class="marq"><div class="track"><span>Digital transformation</span><span>Enterprise systems</span><span>Business intelligence</span><span>Looker Studio</span><span>Google Apps Script</span><span>VBA</span><span>Sheets automation</span><span>CRM strategy</span><span>Data governance</span><span>Integration planning</span><span>KPI frameworks</span><span>Intelligent workflows</span><span>Python for data analytics</span><span>Change &amp; adoption</span><span>Digital transformation</span><span>Enterprise systems</span><span>Business intelligence</span><span>Looker Studio</span><span>Google Apps Script</span><span>VBA</span><span>Sheets automation</span><span>CRM strategy</span><span>Data governance</span><span>Integration planning</span><span>KPI frameworks</span><span>Intelligent workflows</span><span>Python for data analytics</span><span>Change &amp; adoption</span></div></div>
+        <div class="marq rev"><div class="track"><span>Change &amp; adoption</span><span>Python for data analytics</span><span>Intelligent workflows</span><span>KPI frameworks</span><span>Integration planning</span><span>Data governance</span><span>CRM strategy</span><span>Sheets automation</span><span>VBA</span><span>Google Apps Script</span><span>Looker Studio</span><span>Business intelligence</span><span>Enterprise systems</span><span>Digital transformation</span><span>Change &amp; adoption</span><span>Python for data analytics</span><span>Intelligent workflows</span><span>KPI frameworks</span><span>Integration planning</span><span>Data governance</span><span>CRM strategy</span><span>Sheets automation</span><span>VBA</span><span>Google Apps Script</span><span>Looker Studio</span><span>Business intelligence</span><span>Enterprise systems</span><span>Digital transformation</span></div></div>
         <div class="cap-grid">
           <article class="cap"><h3>Digital transformation</h3><p>Transformation strategy, process redesign, operating models, change and adoption.</p></article>
           <article class="cap"><h3>Enterprise systems</h3><p>Enterprise platforms, systems architecture, integration planning and data ownership.</p></article>
@@ -386,8 +438,8 @@
           <h2 class="section-title">Engineering foundation. Continuous learning.</h2>
         </div>
         <div class="journey">
-          <article class="journey-card"><h3>M.Tech. — Control & Instrumentation Engineering</h3><p>National Institute of Technology (NIT), Jalandhar · 2016<br>Specialization: Electromagnetics</p></article>
-          <article class="journey-card"><h3>B.Tech. — Electrical & Electronics Engineering</h3><p>Amritsar College of Engineering and Technology · 2009</p></article>
+          <article class="journey-card"><h3>M.Tech. — Control & Instrumentation Engineering</h3><p>National Institute of Technology (NIT), Jalandhar<br>Specialization: Electromagnetics</p></article>
+          <article class="journey-card"><h3>B.Tech. — Electrical & Electronics Engineering</h3><p>Amritsar College of Engineering and Technology</p></article>
           <article class="journey-card"><h3>Google Business Intelligence Professional Certificate</h3><p>Professional certificate in business intelligence.</p></article>
           <article class="journey-card"><h3>Google Data Analytics Professional Certificate</h3><p>Professional certificate in data analytics.</p></article>
           <article class="journey-card"><h3>Python for Data Analytics</h3><p>Additional technical learning in data analytics.</p></article>
@@ -399,6 +451,7 @@
     <section class="contact" id="contact">
       <div class="container contact-inner">
         <div>
+          <span class="live"><i></i>Open to conversations</span>
           <div class="kicker">Connect</div>
           <h2 class="section-title">Let's build what comes next.</h2>
           <p class="section-intro">Open to conversations on enterprise transformation, business technology strategy, intelligent operations and leadership opportunities.</p>
@@ -571,41 +624,66 @@
     document.querySelectorAll(".section-title").forEach(t => io.observe(t));
     document.querySelectorAll("#model .orbit, #model .info, .flow, .roi").forEach(t => { t.classList.add("reveal"); io.observe(t); });
 
-    // Orbit graphic
+    // Orbit graphic: always in motion, auto-highlights, click/hover to take over
     const outer = [["Strategy", "Aligning technology roadmaps to business goals, so every system earns its place."], ["Enterprise Systems", "ERP, CRM and core platforms designed as one connected backbone."], ["Business Intelligence", "Real-time KPI dashboards that turn data into leadership decisions."], ["Automation", "Removing manual effort and rework from everyday workflows."], ["AI-enabled", "Applying intelligence where it speeds up decisions and execution."], ["People & Change", "Adoption, training and ownership, because systems only work when people do."]];
     const inner = [["Process", "Understanding how the business actually works before building anything."], ["Workflow", "Clear, measurable flows from request to outcome."], ["Accountability", "Visibility that makes ownership and follow-through natural."]];
-    const orb = $("#orbit"), svg = $("#links"), info = $("#info"), nodes = []; let paused = false;
+    const orb = $("#orbit"), svg = $("#links"), info = $("#info"), nodes = []; let hoverPause = false, manualUntil = 0, auto = 0;
     function show(n) { info.querySelector("h3").textContent = n.d[0]; info.querySelector("p").textContent = n.d[1]; nodes.forEach(m => m.el.classList.toggle("on", m === n)); }
     [[outer, .4, 1], [inner, .23, -1.3]].forEach(([arr, rad, sp]) => arr.forEach((d, i) => {
       const el = document.createElement("button"); el.className = "onode" + (rad < .3 ? " sm" : ""); el.textContent = d[0];
       const ln = document.createElementNS("http://www.w3.org/2000/svg", "line"); svg.appendChild(ln);
       const n = { el, ln, d, rad, sp, a: i / arr.length * Math.PI * 2 }; nodes.push(n); orb.appendChild(el);
-      el.onmouseenter = el.onfocus = el.onclick = () => { paused = true; show(n); }; el.onmouseleave = el.onblur = () => paused = false;
+      el.onpointerenter = e => { if (e.pointerType === "mouse") { hoverPause = true; show(n); auto = nodes.indexOf(n); } };
+      el.onpointerleave = () => hoverPause = false;
+      el.onfocus = el.onclick = () => { manualUntil = performance.now() + 6000; auto = nodes.indexOf(n); show(n); };
     }));
-    show(nodes[0]); let last = performance.now();
+    show(nodes[0]);
+    setInterval(() => { if (hoverPause || performance.now() < manualUntil) return; auto = (auto + 1) % nodes.length; show(nodes[auto]); }, 2600);
+    let last = performance.now();
     (function loop(t) {
-      const W = orb.clientWidth, dt = t - last; last = t; svg.setAttribute("viewBox", `0 0 ${W} ${W}`);
-      nodes.forEach(n => { if (!paused && !reduce) n.a += dt * .00028 * n.sp; const x = W / 2 + Math.cos(n.a) * W * n.rad, y = W / 2 + Math.sin(n.a) * W * n.rad;
+      const W = orb.clientWidth, dt = Math.min(t - last, 60); last = t; svg.setAttribute("viewBox", `0 0 ${W} ${W}`);
+      nodes.forEach(n => { if (!hoverPause) n.a += dt * .00028 * n.sp; const x = W / 2 + Math.cos(n.a) * W * n.rad, y = W / 2 + Math.sin(n.a) * W * n.rad;
         n.el.style.left = x + "px"; n.el.style.top = y + "px"; n.ln.setAttribute("x1", W / 2); n.ln.setAttribute("y1", W / 2); n.ln.setAttribute("x2", x); n.ln.setAttribute("y2", y); });
       requestAnimationFrame(loop);
     })(last);
 
-    // 7-stage flow
-    const st = ["Planning", "Material", "Cutting", "Assembly", "Quality", "Packing", "Dispatch"], fl = $("#flow"); let cur = 0, hold = false;
-    st.forEach((n, i) => { const d = document.createElement("div"); d.className = "stage"; d.innerHTML = `<i>${i + 1}</i>${n}`; d.onmouseenter = () => { hold = true; cur = i; paint(); }; d.onmouseleave = () => hold = false; fl.appendChild(d); });
-    function paint() { [...fl.children].forEach((c, i) => { c.classList.toggle("on", i <= cur); c.classList.toggle("cur", i === cur); }); fl.style.setProperty("--p", (cur / 6 * 86) + "%"); }
-    paint(); setInterval(() => { if (!hold) { cur = (cur + 1) % 7; paint(); } }, 1100);
-
-    // ROI estimator
-    const inr = v => v >= 1e7 ? "₹" + (v / 1e7).toFixed(2) + " Cr" : v >= 1e5 ? "₹" + (v / 1e5).toFixed(1) + " L" : "₹" + Math.round(v).toLocaleString("en-IN");
-    let shown = 0, target = 0;
-    function calc() {
-      const [p, h, c, a] = [1, 2, 3, 4].map(i => +$("#r" + i).value);
-      $("#v1").textContent = p; $("#v2").textContent = h + " h"; $("#v3").textContent = "₹" + c; $("#v4").textContent = a + "%";
-      target = p * h * 52 * c * a / 100; $("#o2").textContent = Math.round(p * h * 52 * a / 100).toLocaleString("en-IN") + " hours freed every year";
+    // Leadership philosophy: scroll-linked rail, lit steps, word-by-word vision
+    const rail = $("#rail"), fill = $("#railfill"), orbDot = $("#railorb"), steps = [...rail.querySelectorAll(".step")], vp = $("#vp");
+    vp.innerHTML = vp.textContent.trim().split(/\s+/).map((w, i) => `<span class="w" style="--i:${i}">${w}</span> `).join("");
+    function phil() {
+      const r = rail.getBoundingClientRect(), line = innerHeight * .62, y = Math.max(0, Math.min(r.height - 16, line - r.top - 8));
+      fill.style.height = y + "px"; orbDot.style.top = (8 + y) + "px";
+      steps.forEach(st => st.classList.toggle("act", st.getBoundingClientRect().top < line));
     }
-    document.querySelectorAll(".roi input").forEach(i => i.oninput = calc); calc();
-    (function tick() { shown += (target - shown) * .12; $("#o1").textContent = inr(Math.abs(target - shown) < 1 ? target : shown); requestAnimationFrame(tick); })();
+    addEventListener("scroll", phil, { passive: true }); addEventListener("resize", phil); phil();
+    new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { $("#vision").classList.add("in"); o.disconnect(); } }), { threshold: .4 }).observe($("#vision"));
+  })();
+  </script>
+
+  <script>
+  (function () {
+    const $ = q => document.querySelector(q), $$ = q => [...document.querySelectorAll(q)];
+    // Spinning glow ring on cards (runs only while on screen)
+    const ringed = $$(".metric,.journey-card,.cap,.statement,#info"); ringed.forEach(c => c.classList.add("ringed"));
+    const rio = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle("vis", e.isIntersecting)), { rootMargin: "60px" });
+    ringed.forEach(c => rio.observe(c));
+    // Word-by-word reveal
+    $$(".section-intro,.statement p").forEach(p => { if (p.children.length) return;
+      p.innerHTML = p.textContent.trim().split(/\s+/).map((w, i) => `<span class="w" style="--i:${Math.min(i, 40)}">${w}</span> `).join(""); p.classList.add("wr"); });
+    $$(".about-copy p,.pill-row,.path,.marq,.contact-links,.live").forEach(e => e.classList.add("reveal"));
+    const io = new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); o.unobserve(e.target); } }), { threshold: .3 });
+    $$(".wr,.about-copy p,.pill-row,.path,.marq,.contact-links,.live").forEach(e => io.observe(e));
+    // Education badges
+    const ic = { cap: '<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5"/>', chk: '<circle cx="12" cy="12" r="9"/><path class="chk" d="M8 12.5l3 3 5-6"/>', star: '<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>' };
+    $$("#education .journey-card").forEach((c, i) => { const b = document.createElement("div"); b.className = "badge";
+      b.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ic[i < 2 ? "cap" : i < 5 ? "chk" : "star"]}</svg>`; c.prepend(b); });
+    // Career path pulse
+    const ps = $$("#path .pstep"), path = $("#path"); let c = 0;
+    const pp = () => { ps.forEach((s, i) => s.classList.toggle("on", i <= c)); path.style.setProperty("--p", (c / 3 * 75) + "%"); };
+    pp(); setInterval(() => { c = (c + 1) % 4; pp(); }, 1500);
+    // Capability cards light up in turn
+    const caps = $$("#capabilities .cap"); let k = 0;
+    setInterval(() => { caps.forEach(x => x.classList.remove("lit")); caps[k % caps.length].classList.add("lit"); k++; }, 1400);
   })();
   </script>
 </body>
